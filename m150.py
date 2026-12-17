@@ -74,7 +74,7 @@ def caffeinate(
 
 async def _caffeinate(duration: float, quiet: bool) -> None:
     seconds = math.ceil(duration * 3600)
-    message = f"Sleeping for {human_duration(seconds)}"
+    message = f"Staying awake for {human_duration(seconds)}"
     print_banner(message, quiet=quiet)
     proc = await asyncio.create_subprocess_exec("caffeinate", "-t", str(int(seconds)))
     remaining = 0
